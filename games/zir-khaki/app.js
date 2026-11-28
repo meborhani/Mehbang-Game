@@ -82,7 +82,7 @@ function avatarSource(player, index) {
 }
 function cardMarkup(card, extra = '') {
   const type = typeInfo(card.type);
-  return `<div class="mini-card ${extra}" title="${type.name}، ${fa(card.value)}"><img src="assets/cards/${card.type}.webp" alt="${type.name}" decoding="async" loading="eager"><span class="mini-name">${escapeHtml(type.name)}</span><span class="value">${fa(card.value)}</span></div>`;
+  return `<div class="mini-card ${extra}" title="${type.name}، ${fa(card.value)}"><img src="assets/cards/${card.type}.webp" alt="${type.name}" decoding="async" loading="eager"><span class="value">${fa(card.value)}</span></div>`;
 }
 function log(text, playerIndex = state.active) {
   state.history.unshift({ turn: state.turn, player: state.players[playerIndex]?.name || 'بازی', text, time: Date.now() });
