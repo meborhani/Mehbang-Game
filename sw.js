@@ -4,10 +4,13 @@
    app code is updated, so they must NOT be wiped on every deploy -- only
    the small CORE cache (app shell/html) is tied to VER and rotated. Bump
    ASSETS_VER by hand only if the image files themselves are replaced. */
-var VER='20261128-zir-khaki-critical-media-08',CORE='datis-core-'+VER,RUN='datis-run';
+var VER='20261128-pwa-zir-card-fix-09',CORE='datis-core-'+VER,RUN='datis-run';
 var ASSETS_VER='v3',ASSETS='datis-assets-'+ASSETS_VER;
 var ASSET_RE=/\/(assets|hub-assets|games\/zir-khaki\/design)\//;
-var FILES=['./','index.html','manifest.webmanifest','peerjs.min.js','mb-192.png','mb-512.png','mb-maskable.png','mb-apple.png'];
+var FILES=['./','index.html','manifest.webmanifest','peerjs.min.js','mb-192.png','mb-512.png','mb-maskable.png','mb-apple.png',
+  'games/azul/index.html',
+  'games/hell-escape/index.html','games/hell-escape/app.js','games/hell-escape/engine.js','games/hell-escape/styles.css',
+  'games/zir-khaki/index.html','games/zir-khaki/app.js','games/zir-khaki/styles.css','games/zir-khaki/lobby.html','games/zir-khaki/lobby.css'];
 /* every image/static-media file the app can need, so we can quietly warm the
    ASSETS cache in the background after install instead of paying the (slow,
    first-connection) network cost only once the player opens a game. */
