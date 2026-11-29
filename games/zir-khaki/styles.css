@@ -391,3 +391,10 @@ body:after{background:linear-gradient(180deg,#07122520,#0712253f 55%,#07122568)}
 .choice-btn>.choice-copy{flex:1 1 auto;min-width:0}
 .decision-revealed .decision-vault-row{justify-content:center;gap:9px}
 @media(max-width:650px){.choice-btn>.mini-card{flex-basis:48px;width:48px}.decision-revealed .decision-vault-row{justify-content:flex-start;gap:5px}}
+
+/* Keep the deck backs exactly the same size as the revealed-card frame. */
+.deck-card,.last-draw{width:clamp(86px,15vw,126px);aspect-ratio:.63}
+.deck-card img{object-fit:fill}
+@media(min-width:760px){.deck-card,.last-draw{width:130px;aspect-ratio:.63}}
+@media(max-width:650px){.deck-card,.last-draw{width:clamp(58px,17vw,69px);height:106px;aspect-ratio:auto}}
+@media(max-width:380px){.deck-card,.last-draw{width:clamp(58px,17vw,69px);height:94px;aspect-ratio:auto}}
