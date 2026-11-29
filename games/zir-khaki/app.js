@@ -143,6 +143,10 @@ function modalClose(value = null) {
   state.modalLocked = false; $('closeModal').hidden = false;
   if ($('modal').open) $('modal').close();
 }
+function decisionOwnVaultMarkup(player) {
+  const groups = CARD_TYPES.map(type => ({ type, top: topCard(player.vault, type.id), count: player.vault.filter(card => card.type === type.id).length })).filter(group => group.top);
+  return `<section class="decision-vault decision-own-vault"><b>مخزن گنج تو</b><div class="decision-own-vault-row">${groups.length ? groups.map(({type,top,count}) => `<div class="decision-own-vault-card">${cardMarkup(top)}<small>×${fa(count)}</small></div>`).join('') : '<small>مخزن گنج خالی است</small>'}</div></section>`;
+}
 function ask(actorIndex, title, description, choices, botPicker = null, choiceRenderer = null) {
   if (!choices.length) return Promise.resolve(null);
   if (!state.players[actorIndex].human) {
@@ -153,11 +157,7 @@ function ask(actorIndex, title, description, choices, botPicker = null, choiceRe
     state.choiceResolver = resolve;
     const needsRevealed = actorIndex === 0 && ['خنجر','اسطرلاب','نقشه','نعل','رند و نعل'].includes(title);
     const revealed = needsRevealed ? `<section class="decision-vault decision-revealed"><b>کارت‌های رو شدهٔ تو در این نوبت</b><div class="decision-vault-row">${state.treasure.map(card => cardMarkup(card)).join('') || '<small>هنوز کارتی رو نشده</small>'}</div></section>` : '';
-    const playerVault = actorIndex === 0 && ['خنجر','نعل','رند و نعل','نقشه'].includes(title) ? (() => {
-      const player = state.players[actorIndex];
-      const groups = CARD_TYPES.map(type => ({ type, top: topCard(player.vault, type.id), count: player.vault.filter(card => card.type === type.id).length })).filter(group => group.top);
-      return `<section class="decision-vault decision-own-vault"><b>مخزن گنج تو</b><div class="decision-own-vault-row">${groups.length ? groups.map(({type,top,count}) => `<div class="decision-own-vault-card">${cardMarkup(top)}<small>×${fa(count)}</small></div>`).join('') : '<small>مخزن گنج خالی است</small>'}</div></section>`;
-    })() : '';
+    const playerVault = actorIndex === 0 && ['خنجر','نعل','رند و نعل','نقشه'].includes(title) ? decisionOwnVaultMarkup(state.players[actorIndex]) : '';
     const targetGroups = actorIndex === 0 && ['تپانچه','خنجر'].includes(title) ? state.players.map((player,playerIndex) => {
       if (playerIndex === actorIndex) return '';
       const rivalCards = tops(player.vault);
@@ -607,7 +607,8 @@ function renderOnlinePrompt(){
   }
   const html=(p.choices||[]).map((c,i)=>`<button class="choice-btn" data-modal-choice="${i}">${c.card?cardChoiceMarkup({card:c.card,label:c.label||typeInfo(c.card.type).name,sub:c.sub||`ارزش ${fa(c.card.value)}`},p.kind==='map'):`<span><b>${escapeHtml(c.label||(c.id?ringInfo(c.id)?.name:c.id)||'انتخاب')}</b>${c.id?`<small>${escapeHtml(ringInfo(c.id)?.text||'')}</small>`:''}</span>`}</button>`).join('');
   const fortunePeek=p.kind==='fortune'?`<section class="fortune-peek"><b>سه کارت بالای دسته · از بالا به پایین</b><div class="fortune-peek-row">${(p.cards||[]).map(c=>cardMarkup(c)).join('')||'<small>دسته رو به پایان است</small>'}</div><p>کارت‌ها به همان ترتیب سر جای خود می‌مانند.</p></section>`:'';
-  modalOpen(p.title||'انتخاب',`${fortunePeek}<p>${p.kind==='ring'?'یکی از دو انگشتر را انتخاب کن.':p.kind==='fortune'?'کارت‌ها را دیدی؛ ادامه بده.':'انتخابت را انجام بده.'}</p><div class="choice-grid">${html}</div>`,true);
+  const playerVault=p.kind==='map'?decisionOwnVaultMarkup(state.players[onlineSeat]):'';
+  modalOpen(p.title||'انتخاب',`${playerVault}${fortunePeek}<p>${p.kind==='ring'?'یکی از دو انگشتر را انتخاب کن.':p.kind==='fortune'?'کارت‌ها را دیدی؛ ادامه بده.':'انتخابت را انجام بده.'}</p><div class="choice-grid">${html}</div>`,true);
 }
 function acceptOnlineView(view){
   if(!view||!view.x)return;onlineView=view;state.online=true;state.onlineSeat=Number(view.you)||0;const x=view.x;const nextPrompt=x.pending&&x.pending.seat===state.onlineSeat?JSON.stringify([x.pending.kind,x.pending.title,x.pending.choices?.map(c=>c.uid||c.id||c.value),x.pending.resolveAt]):'';if(state.modalLocked&&$('modal').open&&nextPrompt!==onlinePromptKey)modalClose();if(nextPrompt!==onlinePromptKey)onlinePromptKey='';
