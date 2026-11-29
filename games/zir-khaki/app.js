@@ -153,7 +153,7 @@ function ask(actorIndex, title, description, choices, botPicker = null, choiceRe
     state.choiceResolver = resolve;
     const needsRevealed = actorIndex === 0 && ['خنجر','اسطرلاب','نقشه','نعل','رند و نعل'].includes(title);
     const revealed = needsRevealed ? `<section class="decision-vault decision-revealed"><b>کارت‌های رو شدهٔ تو در این نوبت</b><div class="decision-vault-row">${state.treasure.map(card => cardMarkup(card)).join('') || '<small>هنوز کارتی رو نشده</small>'}</div></section>` : '';
-    const playerVault = actorIndex === 0 && ['خنجر','نعل','رند و نعل'].includes(title) ? (() => {
+    const playerVault = actorIndex === 0 && ['خنجر','نعل','رند و نعل','نقشه'].includes(title) ? (() => {
       const player = state.players[actorIndex];
       const groups = CARD_TYPES.map(type => ({ type, top: topCard(player.vault, type.id), count: player.vault.filter(card => card.type === type.id).length })).filter(group => group.top);
       return `<section class="decision-vault decision-own-vault"><b>مخزن گنج تو</b><div class="decision-own-vault-row">${groups.length ? groups.map(({type,top,count}) => `<div class="decision-own-vault-card">${cardMarkup(top)}<small>×${fa(count)}</small></div>`).join('') : '<small>مخزن گنج خالی است</small>'}</div></section>`;
